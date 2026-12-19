@@ -1,0 +1,21 @@
+@model IReadOnlyList<CategoryDto>
+@{
+    ViewData["Title"] = "Categorias";
+}
+<div class="title">
+    <h1>Categorias</h1>
+    <a class="button" asp-action="Create">Nova categoria</a>
+</div>
+<ul class="rows">
+    @foreach (var category in Model)
+    {
+        <li>
+            <a class="name" asp-action="Details" asp-route-id="@category.Id">@category.Name</a>
+            <a asp-action="Edit" asp-route-id="@category.Id" aria-label="Editar @category.Name">Editar</a>
+            @if (User.IsInRole(Roles.Admin))
+            {
+                <a class="danger" asp-action="Delete" asp-route-id="@category.Id" aria-label="Apagar @category.Name">Apagar</a>
+            }
+        </li>
+    }
+</ul>

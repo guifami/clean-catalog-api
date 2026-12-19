@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "CleanCatalog.Api": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:8082",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

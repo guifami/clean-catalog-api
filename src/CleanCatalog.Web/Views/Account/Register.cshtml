@@ -1,0 +1,21 @@
+@model RegisterModel
+@{
+    ViewData["Title"] = "Cadastre-se";
+}
+<form class="panel" asp-action="Register" method="post">
+    <h1>Cadastre-se</h1>
+    <div asp-validation-summary="ModelOnly" class="error"></div>
+    <label asp-for="Email"></label>
+    <input asp-for="Email" autocomplete="username" required autofocus>
+    <span asp-validation-for="Email" class="error"></span>
+    <label asp-for="Password"></label>
+    <input asp-for="Password" autocomplete="new-password" required minlength="10" aria-describedby="rules">
+    <span id="rules" class="muted">No mínimo 10 caracteres, com maiúscula, minúscula, número e símbolo.</span>
+    <span asp-validation-for="Password" class="error"></span>
+    <label asp-for="ConfirmPassword"></label>
+    <input asp-for="ConfirmPassword" autocomplete="new-password" required>
+    <span asp-validation-for="ConfirmPassword" class="error"></span>
+    <input type="hidden" asp-for="ReturnUrl">
+    <button class="button">Cadastrar</button>
+    <p>Já tem conta? <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">Entre</a></p>
+</form>

@@ -1,0 +1,15 @@
+@model IReadOnlyList<ProductDto>
+@inject ProductImages Images
+<ul class="products">
+    @foreach (var product in Model)
+    {
+        <li>
+            <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">
+                <img src="@Url.Content(Images.UrlOf(product.Image))" alt="" loading="lazy">
+                <span class="muted">@product.CategoryName</span>
+                <strong>@product.Name</strong>
+                <span class="price">@product.Price.ToString("C")</span>
+            </a>
+        </li>
+    }
+</ul>

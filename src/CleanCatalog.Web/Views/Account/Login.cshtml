@@ -1,0 +1,17 @@
+@model LoginModel
+@{
+    ViewData["Title"] = "Entrar";
+}
+<form class="panel" asp-action="Login" method="post">
+    <h1>Entrar</h1>
+    <div asp-validation-summary="ModelOnly" class="error"></div>
+    <label asp-for="Email"></label>
+    <input asp-for="Email" autocomplete="username" required autofocus>
+    <span asp-validation-for="Email" class="error"></span>
+    <label asp-for="Password"></label>
+    <input asp-for="Password" autocomplete="current-password" required>
+    <span asp-validation-for="Password" class="error"></span>
+    <input type="hidden" asp-for="ReturnUrl">
+    <button class="button">Entrar</button>
+    <p>Ainda não tem conta? <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Cadastre-se</a></p>
+</form>

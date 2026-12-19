@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <!-- "dotnet test" fails below 100%. Migrations and compiled pages are generated code, so they do not count. -->
+    <TestingPlatformCommandLineArguments>--coverlet --coverlet-include [CleanCatalog.*]* --coverlet-exclude [*]CleanCatalog.Infrastructure.Migrations.* --coverlet-exclude [*]AspNetCoreGeneratedDocument.* --coverlet-threshold 100 --coverlet-threshold-type line,branch,method --coverlet-threshold-stat Total</TestingPlatformCommandLineArguments>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="coverlet.MTP" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Testcontainers.MsSql" />
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="System.Net" />
+    <Using Include="System.Net.Http.Json" />
+    <Using Include="System.Text.Json.Nodes" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CleanCatalog.Api\CleanCatalog.Api.csproj" />
+    <ProjectReference Include="..\..\src\CleanCatalog.Web\CleanCatalog.Web.csproj" />
+  </ItemGroup>
+</Project>

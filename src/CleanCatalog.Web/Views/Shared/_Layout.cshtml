@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] | Papelaria</title>
+    <link rel="icon" href="~/images/logo.svg">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+    <header class="top">
+        <nav class="page" aria-label="Principal">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <img src="~/images/logo.svg" alt="" width="36" height="36"> Papelaria
+            </a>
+            <a asp-controller="Products" asp-action="Index">Produtos</a>
+            <a asp-controller="Categories" asp-action="Index">Categorias</a>
+            <span class="gap"></span>
+            @if (User.Identity is { IsAuthenticated: true, Name: var name })
+            {
+                <span class="who">@name</span>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button class="link">Sair</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login">Entrar</a>
+            }
+        </nav>
+    </header>
+    <main class="page">
+        @RenderBody()
+    </main>
+    <footer class="page">
+        <a href="https://github.com/guifami">Guilherme Ruiz</a>
+        <a asp-controller="Home" asp-action="Privacy">Privacidade</a>
+    </footer>
+</body>
+</html>

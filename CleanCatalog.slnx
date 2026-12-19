@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CleanCatalog.Api/CleanCatalog.Api.csproj" />
+    <Project Path="src/CleanCatalog.Application/CleanCatalog.Application.csproj" />
+    <Project Path="src/CleanCatalog.Domain/CleanCatalog.Domain.csproj" />
+    <Project Path="src/CleanCatalog.Infrastructure/CleanCatalog.Infrastructure.csproj" />
+    <Project Path="src/CleanCatalog.Web/CleanCatalog.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CleanCatalog.Tests/CleanCatalog.Tests.csproj" />
+  </Folder>
+</Solution>

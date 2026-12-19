@@ -1,0 +1,9 @@
+@model IReadOnlyList<ProductDto>
+@{
+    ViewData["Title"] = "Produtos";
+}
+<div class="title">
+    <h1>Produtos</h1>
+    <a class="button" asp-action="Create">Novo produto</a>
+</div>
+<partial name="_ProductCards" />

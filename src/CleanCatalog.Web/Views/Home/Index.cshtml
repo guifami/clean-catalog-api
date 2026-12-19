@@ -1,0 +1,14 @@
+@model IReadOnlyList<ProductDto>
+@{
+    ViewData["Title"] = "Catálogo de produtos";
+}
+<section class="hero">
+    <div>
+        <h1>Tudo para o caderno não ficar em branco</h1>
+        <p>Veja o que tem na loja, com preço e estoque. Quem trabalha aqui entra para cadastrar.</p>
+        <a class="button" asp-controller="Products" asp-action="Index">Ver os produtos</a>
+    </div>
+    <img src="~/images/hero.svg" alt="Caderno, lápis e régua sobre a mesa">
+</section>
+<h2>Na vitrine</h2>
+<partial name="_ProductCards" model="@Model.Take(4).ToList()" />

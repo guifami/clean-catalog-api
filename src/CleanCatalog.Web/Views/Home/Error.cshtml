@@ -1,0 +1,15 @@
+@model int?
+@{
+    var (title, text) = Model switch
+    {
+        StatusCodes.Status404NotFound => ("Não encontramos esta página", "Ela pode ter sido apagada."),
+        StatusCodes.Status403Forbidden => ("Só para administradores", "A sua conta não pode apagar."),
+        _ => ("Algo deu errado", "Tente de novo daqui a pouco."),
+    };
+    ViewData["Title"] = title;
+}
+<div class="panel">
+    <h1>@title</h1>
+    <p>@text</p>
+    <a class="button" asp-controller="Products" asp-action="Index">Ver os produtos</a>
+</div>

@@ -1,0 +1,12 @@
+@model ProductDto
+@{
+    ViewData["Title"] = "Apagar produto";
+}
+<form class="panel" method="post">
+    <h1>Apagar "@Model.Name"?</h1>
+    <p>Não dá para desfazer.</p>
+    <div class="actions">
+        <button class="button danger">Apagar</button>
+        <a asp-action="Index">Cancelar</a>
+    </div>
+</form>

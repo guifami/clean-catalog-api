@@ -1,0 +1,9 @@
+@model CategoryInput
+<div asp-validation-summary="ModelOnly" class="error"></div>
+<label asp-for="Name"></label>
+<input asp-for="Name" required minlength="3" autofocus>
+<span asp-validation-for="Name" class="error"></span>
+<div class="actions">
+    <button class="button">Salvar</button>
+    <a asp-action="Index">Cancelar</a>
+</div>

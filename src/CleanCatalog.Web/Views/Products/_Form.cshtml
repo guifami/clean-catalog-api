@@ -1,0 +1,31 @@
+@model ProductInput
+<div asp-validation-summary="ModelOnly" class="error"></div>
+<label asp-for="Name"></label>
+<input asp-for="Name" required minlength="3" autofocus>
+<span asp-validation-for="Name" class="error"></span>
+<label asp-for="Description"></label>
+<input asp-for="Description" required minlength="5">
+<span asp-validation-for="Description" class="error"></span>
+<div class="pair">
+    <div>
+        <label asp-for="Price"></label>
+        <input asp-for="Price" type="number" min="0" step="0.01" required>
+        <span asp-validation-for="Price" class="error"></span>
+    </div>
+    <div>
+        <label asp-for="Stock"></label>
+        <input asp-for="Stock" type="number" min="0" max="9999" required>
+        <span asp-validation-for="Stock" class="error"></span>
+    </div>
+</div>
+<label asp-for="CategoryId"></label>
+<select asp-for="CategoryId" asp-items="ViewBag.Categories" required></select>
+<span asp-validation-for="CategoryId" class="error"></span>
+<label asp-for="Image"></label>
+<input asp-for="Image" placeholder="caderno.svg" aria-describedby="image-help">
+<span id="image-help" class="muted">Nome de um arquivo da pasta wwwroot/images. Pode ficar vazio.</span>
+<span asp-validation-for="Image" class="error"></span>
+<div class="actions">
+    <button class="button">Salvar</button>
+    <a asp-action="Index">Cancelar</a>
+</div>
